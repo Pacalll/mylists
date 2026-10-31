@@ -2,20 +2,20 @@ import { Component } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
 import { ApiService } from 'src/app/services/api.service';
+import { ThemeService } from 'src/app/services/theme.service';
 
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
-  styleUrls: ['./login.component.css']
+  styleUrls: ['./login.component.css'],
 })
 export class LoginComponent {
 
   username = '';
   password = '';
   error = '';
-  isDark = document.body.classList.contains('dark');
 
-  constructor(private auth: AuthService, private router: Router, private api: ApiService) {}
+  constructor(private auth: AuthService, private router: Router, private api: ApiService, protected themeService: ThemeService) {}
 
   login() {
     this.api.login(this.username, this.password).subscribe({
@@ -29,10 +29,5 @@ export class LoginComponent {
     });
   }
 
-  toggleTheme() {
-    this.isDark = !this.isDark;
-    document.body.classList.toggle('dark', this.isDark);
-    document.body.classList.toggle('light', !this.isDark);
-    localStorage.setItem('theme', this.isDark ? 'dark' : 'light');
-  }
+
 }

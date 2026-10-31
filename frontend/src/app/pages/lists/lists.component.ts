@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ApiService } from 'src/app/services/api.service';
 import { AuthService } from 'src/app/services/auth.service';
+import { ThemeService } from 'src/app/services/theme.service';
 import { UserService } from 'src/app/services/user.service';
 
 @Component({
@@ -20,10 +21,9 @@ export class ListsComponent implements OnInit {
   editListName = '';
   editingItemId: number | null = null;
   editItemName = '';
-  isDark = document.body.classList.contains('dark');
   inviteUsername = '';
 
-  constructor(private api: ApiService, public auth: AuthService, private userService: UserService) {
+  constructor(private api: ApiService, public auth: AuthService, private userService: UserService, protected themeService: ThemeService) {
     
   }
 
@@ -31,13 +31,6 @@ export class ListsComponent implements OnInit {
     this.loadLists();
   }
 
-  // ── Theme ──────────────────────────────────────────────
-  toggleTheme() {
-    this.isDark = !this.isDark;
-    document.body.classList.toggle('dark', this.isDark);
-    document.body.classList.toggle('light', !this.isDark);
-    localStorage.setItem('theme', this.isDark ? 'dark' : 'light');
-  }
 
   // ── Lists ──────────────────────────────────────────────
   loadLists() {

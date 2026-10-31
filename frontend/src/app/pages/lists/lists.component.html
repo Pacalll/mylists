@@ -1,5 +1,5 @@
-<button class="theme-toggle" (click)="toggleTheme()" [title]="isDark ? 'Switch to light mode' : 'Switch to dark mode'">
-  {{ isDark ? '☀' : '☾' }}
+<button class="theme-toggle" (click)="themeService.toggleTheme()" [title]="themeService.isDark ? 'Switch to light mode' : 'Switch to dark mode'">
+  {{ themeService.isDark ? '☀' : '☾' }}
 </button>
 
 <div class="container">

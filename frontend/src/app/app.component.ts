@@ -1,12 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
+import { ThemeService } from './services/theme.service';
 
 @Component({
   selector: 'app-root',
   template: '<router-outlet></router-outlet>'
 })
-export class AppComponent implements OnInit {
-  ngOnInit() {
-    const saved = localStorage.getItem('theme') || 'light';
-    document.body.classList.add(saved);
-  }
+export class AppComponent {
+  constructor(private theme: ThemeService) {}
 }
