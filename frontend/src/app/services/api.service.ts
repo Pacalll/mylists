@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { TokenResponse } from '../interfaces/token-response';
 
 @Injectable({ providedIn: 'root' })
 export class ApiService {
@@ -9,7 +10,10 @@ export class ApiService {
   constructor(private http: HttpClient) {}
 
   login(username: string, password: string) {
-    return this.http.post(`${this.baseUrl}/token/`, { username, password });
+    return this.http.post<TokenResponse>(`${this.baseUrl}/token/`, { username, password });
+  }
+  refreshToken(refresh: string | null) {
+    return this.http.post<TokenResponse>(`${this.baseUrl}/token/refresh/`, { refresh });
   }
 
   getLists() {

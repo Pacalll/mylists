@@ -1,5 +1,5 @@
-import { HttpClient } from '@angular/common/http';
 import { Injectable} from '@angular/core';
+import { ApiService } from './api.service';
 import { Router } from '@angular/router';
 import { BehaviorSubject, Observable, map, tap } from 'rxjs';
 
@@ -10,17 +10,22 @@ export class AuthService {
   private loggedIn = new BehaviorSubject<boolean>(this.hasToken());
   loggedIn$ = this.loggedIn.asObservable();
 
-  constructor(private router: Router, private http: HttpClient) {}
+  constructor(private router: Router, private api: ApiService) {}
 
   private hasToken(): boolean {
     return !!localStorage.getItem('access');
   }
 
-  login(access: string, refresh: string) {
-    localStorage.setItem('access', access);
-    localStorage.setItem('refresh', refresh);
-    this.loggedIn.next(true);
-  }
+  login(username: string, password: string): Observable<void> {
+    return this.api.login(username, password).pipe(
+      tap(res => {
+        localStorage.setItem('access', res.access);
+        localStorage.setItem('refresh', res.refresh);
+        this.loggedIn.next(true);
+      }),
+    map(() => void 0)
+  );
+}
 
   logout() {
     localStorage.removeItem('access');
@@ -37,17 +42,13 @@ export class AuthService {
   }
 
   refresh(): Observable<string> {
-    return this.http
-      .post<{ access: string; refresh?: string }>('/api/token/refresh/', {
-        refresh: this.getRefreshToken(),
-      })
-      .pipe(
-        tap(res => {
-          localStorage.setItem('access', res.access);
-          if (res.refresh) localStorage.setItem('refresh', res.refresh);
-        }),
-        map(res => res.access)
-      );
+    return this.api.refreshToken(this.getRefreshToken()).pipe(
+      tap(res => {
+        localStorage.setItem('access', res.access);
+        if (res.refresh) localStorage.setItem('refresh', res.refresh);
+      }),
+      map(res => res.access)
+    );
   }
 
   isLoggedIn(): boolean { return this.isValid(this.getRefreshToken()); }
