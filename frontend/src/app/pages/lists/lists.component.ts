@@ -22,6 +22,7 @@ export class ListsComponent implements OnInit {
   editingItemId: number | null = null;
   editItemName = '';
   inviteUsername = '';
+  showCompleted = true;
 
   constructor(private api: ApiService, public auth: AuthService, private userService: UserService, protected themeService: ThemeService) {
     
@@ -61,6 +62,10 @@ export class ListsComponent implements OnInit {
   startEdit(list: any) {
     this.editingListId = list.id;
     this.editListName = list.name;
+  }
+
+  get completedCount(): number {
+    return this.items.filter(item => item.completed).length;
   }
 
   saveEdit(list: any) {

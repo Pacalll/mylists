@@ -83,7 +83,15 @@
 
     <!-- Item list -->
     <ul class="items-list">
-      <li class="item-row" *ngFor="let item of items">
+      <ng-container *ngFor="let item of items; let i = index">
+
+        <li class="completed-divider" *ngIf="item.completed && (i === 0 || !items[i - 1].completed)">
+          <button (click)="showCompleted = !showCompleted">
+               {{ showCompleted ? '▾' : '▸' }} Completed ({{ completedCount }})
+          </button>
+        </li>
+
+        <li class="item-row" *ngIf="!item.completed || showCompleted">
 
         <!-- Checkbox + name / edit -->
         <div class="item-left">
@@ -139,6 +147,7 @@
         </div>
 
       </li>
+      </ng-container>
     </ul>
 
     <p class="empty-state" *ngIf="items.length === 0">No items yet — add one above!</p>
