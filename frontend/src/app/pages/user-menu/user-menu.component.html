@@ -1,0 +1,25 @@
+<div class="menu">
+  <button
+    class="menu-trigger"
+    (click)="toggle()"
+    aria-label="Open menu"
+    aria-haspopup="menu"
+    [attr.aria-expanded]="open"
+  >☰</button>
+
+  <div class="menu-panel" *ngIf="open" role="menu">
+    <button class="menu-item" role="menuitem" (click)="themeService.toggleTheme()">
+      <span class="menu-icon">{{ themeService.isDark ? '☀' : '☾' }}</span>
+      {{ themeService.isDark ? 'Light mode' : 'Dark mode' }}
+    </button>
+
+    <!-- später: Change password -->
+
+    <div class="menu-separator"></div>
+
+    <button class="menu-item danger" role="menuitem" (click)="logout()">
+      <span class="menu-icon">↪</span>
+      Sign out
+    </button>
+  </div>
+</div>

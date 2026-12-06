@@ -1,15 +1,9 @@
-<button class="theme-toggle" (click)="themeService.toggleTheme()" [title]="themeService.isDark ? 'Switch to light mode' : 'Switch to dark mode'">
-  {{ themeService.isDark ? '☀' : '☾' }}
-</button>
-
 <div class="container">
 
   <!-- Header -->
   <div class="top-bar">
     <div class="top-title">my<span>lists</span></div>
-    <button class="btn-secondary" *ngIf="auth.loggedIn$ | async" (click)="logout()">
-      Sign out
-    </button>
+    <app-user-menu></app-user-menu>
   </div>
 
   <!-- Create list -->

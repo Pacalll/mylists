@@ -1,7 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { ApiService } from 'src/app/services/api.service';
-import { AuthService } from 'src/app/services/auth.service';
-import { ThemeService } from 'src/app/services/theme.service';
 import { UserService } from 'src/app/services/user.service';
 
 @Component({
@@ -24,7 +22,7 @@ export class ListsComponent implements OnInit {
   inviteUsername = '';
   showCompleted = true;
 
-  constructor(private api: ApiService, public auth: AuthService, private userService: UserService, protected themeService: ThemeService) {
+  constructor(private api: ApiService, private userService: UserService) {
     
   }
 
@@ -130,10 +128,6 @@ export class ListsComponent implements OnInit {
     this.api.deleteItem(id).subscribe(() => this.loadItems());
   }
   
-
-  logout() {
-    this.auth.logout();
-  }
   addUser(listId: number) {
     if (!this.inviteUsername) return;
     this.api.addUserToList(listId, this.inviteUsername).subscribe({

@@ -8,12 +8,14 @@ import { LoginComponent } from './pages/login/login.component';
 import { ListsComponent } from './pages/lists/lists.component';
 import { FormsModule } from '@angular/forms';
 import { ServiceWorkerModule } from '@angular/service-worker';
+import { UserMenuComponent } from './pages/user-menu/user-menu.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     LoginComponent,
-    ListsComponent
+    ListsComponent,
+    UserMenuComponent
   ],
   imports: [
     BrowserModule,
