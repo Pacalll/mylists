@@ -6,89 +6,40 @@
   padding-top: 8px;
 }
 
+.top-left {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.back {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 22px;
+  padding: 4px 10px 4px 0;
+}
+
+.back:hover { color: var(--accent); }
+
 .top-title {
   font-family: var(--font-serif);
-  font-size: 30px;
+  font-size: 26px;
   color: var(--text);
   letter-spacing: -0.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.top-title span {
-  color: var(--accent);
-}
-
-/* ── Add row ── */
 .add-row {
   display: flex;
   gap: 10px;
-  margin-bottom: 18px;
 }
 
-.add-row input {
-  flex: 1;
-}
+.add-row input { flex: 1; }
 
-/* ── List card ── */
-.list-card {
-  cursor: pointer;
-  border-left: 3px solid transparent !important;
-  transition: border-color var(--transition), background var(--transition), transform 0.15s;
-  padding: 14px 16px !important;
-}
-
-.list-card:hover {
-  border-left-color: var(--accent) !important;
-  transform: translateX(2px);
-}
-
-.list-card.active {
-  border-left-color: var(--accent) !important;
-  background: var(--accent-dim) !important;
-}
-
-.list-card-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.list-info {
-  flex: 1;
-}
-
-.list-name {
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--text);
-}
-
-.list-actions {
-  display: flex;
-  gap: 4px;
-  opacity: 0;
-  transition: opacity 0.15s;
-}
-
-.list-card:hover .list-actions,
-.list-card.active .list-actions {
-  opacity: 1;
-}
-
-.list-edit-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.list-edit-row input {
-  flex: 1;
-  padding: 7px 12px;
-  font-size: 14px;
-}
-
-/* ── Items panel ── */
 .items-panel {
-  margin-top: 16px;
   animation: slideDown 0.2s ease;
   border-radius: var(--radius-md) !important;
   padding: 20px !important;
@@ -99,17 +50,6 @@
   to   { opacity: 1; transform: translateY(0); }
 }
 
-.items-header {
-  margin-bottom: 16px;
-}
-
-.items-title {
-  font-family: var(--font-serif);
-  font-size: 22px;
-  color: var(--text);
-}
-
-/* ── Item rows ── */
 .items-list {
   list-style: none;
   padding: 0;
@@ -124,9 +64,9 @@
   border-bottom: 1px solid var(--border);
 }
 
-.item-row:last-child {
-  border-bottom: none;
-}
+.item-row:last-child { border-bottom: none; }
+
+.item-row:has(.item-name.done) { opacity: 0.7; }
 
 .item-left {
   display: flex;
@@ -187,19 +127,8 @@
   flex-shrink: 0;
 }
 
-.item-row:hover .item-actions {
-  opacity: 1;
-}
+.item-row:hover .item-actions { opacity: 1; }
 
-/* ── Empty state ── */
-.empty-state {
-  text-align: center;
-  color: var(--text-muted);
-  font-size: 14px;
-  padding: 24px 0 8px;
-}
-
-/* ── Completed divider ── */
 .completed-divider {
   list-style: none;
   display: flex;
@@ -208,7 +137,6 @@
   padding: 16px 0 6px;
 }
 
-/* Linie rechts neben dem Label */
 .completed-divider::after {
   content: '';
   flex: 1;
@@ -231,11 +159,15 @@
   transition: color var(--transition);
 }
 
-.completed-divider button:hover {
-  color: var(--accent);
+.completed-divider button:hover { color: var(--accent); }
+
+.empty-state {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+  padding: 24px 0 8px;
 }
 
-/* abgehakte Items dezenter */
-.item-row:has(.item-name.done) {
-  opacity: 0.7;
+@media (hover: none) {
+  .item-actions { opacity: 1; }
 }

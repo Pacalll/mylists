@@ -5,17 +5,21 @@ import { AppComponent } from './app.component';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { authInterceptor } from './interceptors/auth';
 import { LoginComponent } from './pages/login/login.component';
-import { ListsComponent } from './pages/lists/lists.component';
 import { FormsModule } from '@angular/forms';
 import { ServiceWorkerModule } from '@angular/service-worker';
 import { UserMenuComponent } from './pages/user-menu/user-menu.component';
+import { OverviewComponent } from './pages/overview/overview.component';
+import { ListDetailComponent } from './pages/list-detail/list-detail.component';
+import { NoteDetailComponent } from './pages/note-detail/note-detail.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     LoginComponent,
-    ListsComponent,
-    UserMenuComponent
+    UserMenuComponent,
+    OverviewComponent,
+    ListDetailComponent,
+    NoteDetailComponent
   ],
   imports: [
     BrowserModule,

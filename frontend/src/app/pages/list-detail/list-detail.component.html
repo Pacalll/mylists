@@ -1,0 +1,80 @@
+<div class="container">
+
+  <div class="top-bar">
+    <div class="top-left">
+      <a class="back" routerLink="/home" title="Back">←</a>
+      <div class="top-title">{{ list?.name }}</div>
+    </div>
+    <app-user-menu></app-user-menu>
+  </div>
+
+  <div class="items-panel card" *ngIf="list">
+
+    <!-- Add user (nur Owner) -->
+    <div class="add-row" style="margin-bottom: 14px;" *ngIf="list.owner === currentUserId">
+      <input
+        [(ngModel)]="inviteUsername"
+        placeholder="Add a User…"
+        (keydown.enter)="addUser()"
+      />
+      <button class="btn-add" (click)="addUser()">+ Add</button>
+    </div>
+
+    <!-- Add item -->
+    <div class="add-row" style="margin-bottom: 14px;">
+      <input
+        [(ngModel)]="newItemName"
+        placeholder="Add an item…"
+        (keydown.enter)="addItem()"
+      />
+      <button class="btn-add" (click)="addItem()">+ Add</button>
+    </div>
+
+    <!-- Item list -->
+    <ul class="items-list">
+      <ng-container *ngFor="let item of items; let i = index">
+
+        <li class="completed-divider" *ngIf="item.completed && (i === 0 || !items[i - 1].completed)">
+          <button (click)="showCompleted = !showCompleted">
+            {{ showCompleted ? '▾' : '▸' }} Completed ({{ completedCount }})
+          </button>
+        </li>
+
+        <li class="item-row" *ngIf="!item.completed || showCompleted">
+
+          <div class="item-left">
+            <div class="checkbox" [class.checked]="item.completed" (click)="toggleItem(item)">
+              <span *ngIf="item.completed">✓</span>
+            </div>
+
+            <span
+              *ngIf="editingItemId !== item.id"
+              class="item-name"
+              [class.done]="item.completed"
+              (dblclick)="startItemEdit(item)"
+            >{{ item.name }}</span>
+
+            <input
+              *ngIf="editingItemId === item.id"
+              class="item-edit-input"
+              [(ngModel)]="editItemName"
+              (keydown.enter)="saveItemEdit(item)"
+              (keydown.escape)="cancelItemEdit()"
+            />
+          </div>
+
+          <div class="item-actions">
+            <button class="btn-icon" *ngIf="editingItemId === item.id" (click)="saveItemEdit(item)">Save</button>
+            <button class="btn-icon" *ngIf="editingItemId === item.id" (click)="cancelItemEdit()">✕</button>
+            <button class="btn-icon" *ngIf="editingItemId !== item.id" (click)="startItemEdit(item)">✏</button>
+            <button class="btn-icon danger" (click)="deleteItem(item.id)">🗑</button>
+          </div>
+
+        </li>
+      </ng-container>
+    </ul>
+
+    <p class="empty-state" *ngIf="items.length === 0">No items yet — add one above!</p>
+  </div>
+
+</div>

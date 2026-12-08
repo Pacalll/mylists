@@ -1,0 +1,48 @@
+<div class="container">
+
+  <div class="top-bar">
+    <div class="top-left">
+      <button class="back" (click)="back()" title="Back">←</button>
+      <span class="save-state" [attr.data-state]="saveState">
+        {{ saveState === 'saved' ? 'Saved'
+         : saveState === 'saving' ? 'Saving…'
+         : saveState === 'unsaved' ? 'Unsaved changes'
+         : 'Save failed' }}
+      </span>
+    </div>
+    <div class="top-actions">
+      <button class="btn-secondary" *ngIf="isOwner" (click)="shareOpen = !shareOpen">Share</button>
+      <app-user-menu></app-user-menu>
+    </div>
+  </div>
+
+  <div class="card share-card" *ngIf="shareOpen && isOwner">
+    <div class="add-row">
+      <input
+        [(ngModel)]="inviteUsername"
+        placeholder="Add a User…"
+        (keydown.enter)="share()"
+      />
+      <button class="btn-add" (click)="share()">+ Add</button>
+    </div>
+    <p class="share-message" *ngIf="shareMessage">{{ shareMessage }}</p>
+  </div>
+
+  <ng-container *ngIf="note">
+    <input
+      class="note-title"
+      [(ngModel)]="name"
+      (ngModelChange)="onChange()"
+      placeholder="Title"
+      maxlength="255"
+    />
+    <textarea
+      class="note-body"
+      [(ngModel)]="content"
+      (ngModelChange)="onChange()"
+      placeholder="Write something…"
+      maxlength="50000"
+    ></textarea>
+  </ng-container>
+
+</div>

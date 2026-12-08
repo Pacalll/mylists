@@ -1,0 +1,65 @@
+<div class="container">
+
+  <div class="top-bar">
+    <div class="top-title">my<span>lists</span></div>
+    <app-user-menu></app-user-menu>
+  </div>
+
+  <div class="type-switch">
+  <button [class.active]="createType === 'list'" (click)="createType = 'list'">
+    <svg class="type-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12l3 3 5-6"/></svg>
+    List
+  </button>
+  <button [class.active]="createType === 'note'" (click)="createType = 'note'">
+    <svg class="type-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+    Note
+  </button>
+</div>
+
+  <div class="add-row">
+    <input
+      [(ngModel)]="newName"
+      [placeholder]="createType === 'list' ? 'New list title…' : 'New note title…'"
+      (keydown.enter)="create()"
+    />
+    <button class="btn-add" (click)="create()">+ Add</button>
+  </div>
+
+  <div class="section-label">Recent</div>
+
+  <div
+    class="card list-card"
+    *ngFor="let e of entries; trackBy: trackKey"
+    (click)="editingKey !== key(e) && open(e)"
+  >
+    <div class="list-card-inner" *ngIf="editingKey !== key(e)">
+      <svg *ngIf="e.type === 'list'" class="type-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12l3 3 5-6"/>
+</svg>
+<svg *ngIf="e.type === 'note'" class="type-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/>
+</svg>
+      <div class="list-info">
+        <div class="list-name">{{ e.data.name }}</div>
+        <div class="list-meta">{{ meta(e) }}</div>
+      </div>
+      <div class="list-actions">
+        <button class="btn-icon" (click)="startEdit(e); $event.stopPropagation()" title="Rename">✏</button>
+        <button class="btn-icon danger" (click)="remove(e); $event.stopPropagation()" title="Delete">🗑</button>
+      </div>
+    </div>
+
+    <div class="list-edit-row" *ngIf="editingKey === key(e)" (click)="$event.stopPropagation()">
+      <input
+        [(ngModel)]="editName"
+        (keydown.enter)="saveEdit(e)"
+        (keydown.escape)="cancelEdit()"
+      />
+      <button class="btn-icon" (click)="saveEdit(e)">Save</button>
+      <button class="btn-icon" (click)="cancelEdit()">✕</button>
+    </div>
+  </div>
+
+  <p class="empty-state" *ngIf="entries.length === 0">Nothing here yet — add a list or a note above!</p>
+
+</div>

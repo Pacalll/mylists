@@ -1,0 +1,73 @@
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding-top: 8px;
+}
+
+.top-left,
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.back {
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 22px;
+  padding: 4px 10px 4px 0;
+}
+
+.back:hover { color: var(--accent); }
+
+.save-state {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.save-state[data-state='error'] { color: var(--danger); }
+
+.share-card { margin-bottom: 16px; }
+
+.share-card .add-row {
+  display: flex;
+  gap: 10px;
+}
+
+.share-card .add-row input { flex: 1; }
+
+.share-message {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.note-title {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  font-family: var(--font-serif);
+  font-size: 22px !important;
+}
+
+.note-body {
+  display: block;
+  width: 100%;
+  min-height: 60vh;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px; /* unter 16px zoomt iOS Safari beim Antippen hinein */
+  line-height: 1.6;
+  resize: none;
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.note-body:focus { border-color: var(--accent); }
+.note-body::placeholder { color: var(--text-muted); }

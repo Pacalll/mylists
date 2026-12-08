@@ -28,7 +28,7 @@
     this.auth.login(username, this.password).subscribe({
       next: () => {
         this.password = '';
-        this.router.navigate(['/lists']);
+        this.router.navigate(['/home']);
       },
       error: (e: HttpErrorResponse) => {
         this.password = '';

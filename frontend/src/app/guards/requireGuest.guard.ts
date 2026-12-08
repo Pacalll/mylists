@@ -7,7 +7,7 @@ export const requireGuestGuard: CanActivateFn = () => {
   const router = inject(Router);
 
   if (auth.isLoggedIn()) {
-    router.navigate(['/lists']);
+    router.navigate(['/home']);
     return false;
   }
   return true;

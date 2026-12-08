@@ -1,0 +1,134 @@
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-top: 8px;
+}
+
+.top-title {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  color: var(--text);
+  letter-spacing: -0.5px;
+}
+
+.top-title span { color: var(--accent); }
+
+.type-switch {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.type-switch button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.type-switch .type-icon {
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+  color: inherit;
+}
+
+.type-switch button.active {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.add-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.add-row input { flex: 1; }
+
+.list-card {
+  cursor: pointer;
+  border-left: 3px solid transparent !important;
+  transition: border-color var(--transition), background var(--transition), transform 0.15s;
+  padding: 14px 16px !important;
+}
+
+.list-card:hover {
+  border-left-color: var(--accent) !important;
+  transform: translateX(2px);
+}
+
+.list-card-inner {
+  display: flex;
+  align-items: center;
+}
+
+.type-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-right: 12px;
+  color: var(--text-muted);
+}
+
+
+.list-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.list-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.list-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.list-actions {
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.list-card:hover .list-actions { opacity: 1; }
+
+.list-edit-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.list-edit-row input {
+  flex: 1;
+  padding: 7px 12px;
+  font-size: 14px;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+  padding: 24px 0 8px;
+}
+
+@media (hover: none) {
+  .list-actions { opacity: 1; }
+}

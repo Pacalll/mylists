@@ -19,3 +19,6 @@ frontend/.angular/
 
 # Docker
 postgres_data/
+
+# random Tests 
+backend_requests.sh
