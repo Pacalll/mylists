@@ -11,3 +11,13 @@ class IsShoppingListOwnerOrReadOnly(BasePermission):
 
         # PUT, PATCH, DELETE
         return obj.owner == request.user
+
+class IsNoteOwnerOrReadOnly(BasePermission):
+
+    def has_object_permission(self, request, view, obj):
+
+        if not obj.users.filter(id=request.user.id).exists():
+            return False
+        if request.method == 'DELETE' or view.action == 'add_user':
+            return obj.owner == request.user
+        return True

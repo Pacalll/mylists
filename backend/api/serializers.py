@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import ShoppingList, Item
+from .models import ShoppingList, Item, Note    
 
 
 class ItemSerializer(serializers.ModelSerializer):
@@ -14,4 +14,14 @@ class ShoppingListSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = ShoppingList
-        fields = ['id', 'name', "owner", 'items', 'created_at', 'users']
+        fields = ['id', 'name', "owner", 'items', 'created_at', 'updated_at', 'users']
+
+
+class NoteSerializer(serializers.ModelSerializer):
+    users = serializers.PrimaryKeyRelatedField(many=True, read_only=True)
+
+    class Meta:
+        model = Note
+        fields = ['id', 'name', 'content', 'owner', 'users', 'created_at', 'updated_at']
+        read_only_fields = ['owner']
+        extra_kwargs = {'content': {'max_length': 50000}}
