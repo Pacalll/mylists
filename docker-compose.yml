@@ -32,6 +32,26 @@ services:
     env_file:
       - .env
 
+  backend-dev:
+    build: ./backend
+    container_name: django_backend_dev
+    command: >
+      sh -c "./wait-for-db.sh &&
+             python manage.py makemigrations &&
+             python manage.py migrate &&
+             python manage.py create_initial_users &&
+             python manage.py runserver 0.0.0.0:8000"
+    volumes:
+      - ./backend:/app
+    ports:
+      - "8001:8000"
+    depends_on:
+      - db
+    env_file:
+      - .env
+    environment:
+      DJANGO_SETTINGS_MODULE: core.settings.dev
+
   nginx:
     build: ./frontend
     container_name: nginx
